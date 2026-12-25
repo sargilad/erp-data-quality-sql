@@ -5,7 +5,7 @@ FROM rental AS r
          LEFT JOIN payment AS p
                    ON p.rental_id = r.rental_id
 where p.payment_id is null
-ORDER BY r.rental_id desc;
+ORDER BY r.rental_id;
 
 --second option:
 
