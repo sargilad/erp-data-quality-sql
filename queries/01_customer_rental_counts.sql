@@ -1,0 +1,8 @@
+-- Exercise 1: rentals per customer
+--
+-- Return EVERY customer with the number of rentals they made, highest first.
+-- Columns: customer_id, first_name, last_name, rental_count
+--
+-- Hint: some customers never rented anything. They must still appear, with 0.
+--
+-- Write your query below this line, then run: pytest -k rental_counts
