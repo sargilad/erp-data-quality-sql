@@ -11,3 +11,16 @@ def test_01_customer_rental_counts(query):
     assert sum(counts) == 260, "the counts must add up to all rentals"
     assert counts == sorted(counts, reverse=True), "highest count first"
     assert counts.count(0) == 2, "two customers never rented anything"
+
+
+def test_02_rentals_without_payment(query, db):
+    rows = query("02_rentals_without_payment")
+
+    assert set(rows[0].keys()) == {"rental_id", "customer_id", "rental_date", "return_date"}
+    assert len(rows) == 14
+
+    ids = [row["rental_id"] for row in rows]
+    assert ids == sorted(ids), "order by rental_id"
+    for rental_id in ids:
+        paid = db.execute("SELECT COUNT(*) FROM payment WHERE rental_id = ?", (rental_id,)).fetchone()[0]
+        assert paid == 0, f"rental {rental_id} does have a payment"

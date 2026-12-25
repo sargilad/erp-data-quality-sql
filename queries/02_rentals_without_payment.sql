@@ -1,0 +1,11 @@
+-- Exercise 2: rentals without a payment (data-quality check)
+--
+-- In an ERP this is "orders with no invoice or receipt".
+-- Return every rental that has NO row in the payment table.
+-- Columns: rental_id, customer_id, rental_date, return_date
+-- Order by rental_id.
+--
+-- Hint: LEFT JOIN, then keep only the rows where the payment side is NULL.
+-- Bonus: write it a second way with NOT EXISTS, and check that both give the same result.
+--
+-- Write your query below this line, then run: pytest -k without_payment
