@@ -1,0 +1,9 @@
+-- Exercise 3: revenue per store (joining 4 tables)
+--
+-- In an ERP this is "sales by branch". A payment has no store_id,
+-- so follow the chain: payment -> rental -> inventory -> store.
+-- Columns: store_id, city, payment_count, total_revenue
+-- total_revenue rounded to 2 decimals (hint: ROUND(SUM(...), 2)).
+-- Highest revenue first.
+--
+-- Write your query below this line, then run: pytest -k revenue_by_store

@@ -24,3 +24,18 @@ def test_02_rentals_without_payment(query, db):
     for rental_id in ids:
         paid = db.execute("SELECT COUNT(*) FROM payment WHERE rental_id = ?", (rental_id,)).fetchone()[0]
         assert paid == 0, f"rental {rental_id} does have a payment"
+
+
+def test_03_revenue_by_store(query, db):
+    rows = query("03_revenue_by_store")
+
+    assert set(rows[0].keys()) == {"store_id", "city", "payment_count", "total_revenue"}
+    assert len(rows) == 2, "one row per store"
+
+    revenues = [row["total_revenue"] for row in rows]
+    assert revenues == sorted(revenues, reverse=True), "highest revenue first"
+
+    # Reconciliation: the stores together must account for every payment.
+    total_paid = db.execute("SELECT ROUND(SUM(amount), 2), COUNT(*) FROM payment").fetchone()
+    assert round(sum(revenues), 2) == total_paid[0], "store totals must add up to all payments"
+    assert sum(row["payment_count"] for row in rows) == total_paid[1]
