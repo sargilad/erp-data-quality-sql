@@ -39,3 +39,14 @@ def test_03_revenue_by_store(query, db):
     total_paid = db.execute("SELECT ROUND(SUM(amount), 2), COUNT(*) FROM payment").fetchone()
     assert round(sum(revenues), 2) == total_paid[0], "store totals must add up to all payments"
     assert sum(row["payment_count"] for row in rows) == total_paid[1]
+
+
+def test_04_films_never_rented(query):
+    rows = query("04_films_never_rented")
+
+    assert set(rows[0].keys()) == {"film_id", "title", "copies"}
+    assert [row["film_id"] for row in rows] == [4, 9, 15, 23, 28], "5 films, ordered by film_id"
+
+    copies = {row["film_id"]: row["copies"] for row in rows}
+    assert copies[9] == 0, "films with no inventory must show 0 copies"
+    assert copies[4] == 1, "films with copies that were never rented must also appear"

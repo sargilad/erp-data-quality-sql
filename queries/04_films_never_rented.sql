@@ -1,0 +1,15 @@
+-- Exercise 4: films that were never rented (data-quality check)
+--
+-- In an ERP this is "dead stock": items with no sales movement.
+-- A film can be never rented for two reasons:
+--   a) it has no copies in inventory at all, or
+--   b) it has copies, but none of them was ever rented.
+-- Your query must catch both.
+--
+-- Columns: film_id, title, copies (how many inventory rows the film has, 0 if none)
+-- Order by film_id.
+--
+-- Hint: a rental points to an inventory row, not to a film,
+-- so "rented" means: exists a rental of any inventory row of this film.
+--
+-- Write your query below this line, then run: pytest -k never_rented
